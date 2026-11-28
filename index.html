@@ -5,26 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Điểm danh</title>
 <style>
-:root{--bg:#f4f6f8;--fg:#14202b;--mut:#5b6b7a;--card:#fff;--line:#d5dde5;--ok:#1f8a4c;--okbg:#d9f2e2;--err:#b3261e;--errbg:#f8dcd8;--warn:#8a5a00;--btn:#14202b;--btnfg:#fff;color-scheme:light dark}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1a24;--fg:#eaf1f7;--mut:#93a4b4;--card:#18283a;--line:#2b4157;--ok:#4cd08a;--okbg:#12402a;--err:#ff8a7a;--errbg:#4a1d18;--warn:#f0b24d;--btn:#eaf1f7;--btnfg:#0f1a24}}
+:root{--bg:#f4f6f8;--fg:#14202b;--mut:#5b6b7a;--card:#fff;--line:#d5dde5;--ok:#1f8a4c;--okbg:#d9f2e2;--err:#b3261e;--errbg:#f8dcd8;--btn:#14202b;--btnfg:#fff;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a24;--fg:#eaf1f7;--mut:#93a4b4;--card:#18283a;--line:#2b4157;--ok:#4cd08a;--okbg:#12402a;--err:#ff8a7a;--errbg:#4a1d18;--btn:#eaf1f7;--btnfg:#0f1a24}}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column;gap:12px;align-items:center}
-header{width:100%;max-width:440px;padding-top:12px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 20px);display:flex;flex-direction:column;gap:12px;align-items:center}
+header,#reader,#kq,.row,#ds,details{width:100%;max-width:440px}
+header{padding-top:12px}
 h1{font-size:22px;font-weight:600;margin:0}
-#tt{color:var(--mut);font-size:14px;margin:2px 0 0}
-#reader{width:100%;max-width:440px;min-height:240px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-#kq{width:100%;max-width:440px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);min-height:96px}
+#tt{color:var(--mut);font-size:14px;margin:2px 0 0;word-break:break-word}
+#reader{min-height:240px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+#kq{border:2px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);min-height:96px}
 #kq.ok{border-color:var(--ok);background:var(--okbg)}
 #kq.err{border-color:var(--err);background:var(--errbg)}
 #kq b{display:block;font-size:26px;line-height:1.2;font-weight:600}
 #kq.ok b{color:var(--ok)}#kq.err b{color:var(--err)}
-#kq span{color:var(--mut);font-size:14px}
-.row{display:flex;gap:10px;width:100%;max-width:440px}
+#kq span{color:var(--mut);font-size:14px;word-break:break-word}
+.row{display:flex;gap:10px}
 button{flex:1;font:inherit;font-weight:600;padding:12px;border-radius:10px;border:0;background:var(--btn);color:var(--btnfg);cursor:pointer}
 button.phu{background:transparent;color:var(--fg);border:1px solid var(--line)}
-button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
-#ds{width:100%;max-width:440px;font-size:15px;margin:0;padding-left:20px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+#ds{font-size:15px;margin:0;padding-left:20px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+label{display:block;font-size:14px;color:var(--mut);margin:10px 0 2px}
+input{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+#tbCai{font-size:14px;margin:8px 0 0;color:var(--mut)}
+details button{width:100%;margin-top:12px}
 </style>
 </head>
 <body>
@@ -40,19 +47,37 @@ button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 </div>
 <ol id="ds"></ol>
 
+<details id="cai">
+  <summary>Cài đặt kết nối</summary>
+  <label for="inUrl">Link Apps Script (kết thúc bằng /exec)</label>
+  <input id="inUrl" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+  <label for="inLop">Lớp</label>
+  <input id="inLop" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <label for="inKey">Khóa (để trống nếu không dùng)</label>
+  <input id="inKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <button id="luu">Lưu cài đặt</button>
+  <p id="tbCai"></p>
+</details>
+
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const CFG = {
-  URL: "https://script.google.com/macros/s/AKfy...../exec", // dán link triển khai Apps Script
-  LOP: "8C",            // lớp gắn máy quét
-  KEY: "lop8C-2026",              // khóa chung (nếu Apps Script có kiểm tra), để trống nếu không dùng
-  CHONG_LAP_MS: 5000    // cùng một mã trong 5 giây thì bỏ qua
-};
+// Giá trị mặc định. Có thể nhập lại trong mục "Cài đặt kết nối" ngay trên điện thoại, không cần sửa file.
+const MACDINH = { URL: "", LOP: "8C", KEY: "lop8C-2026", CHONG_LAP_MS: 5000 };
+
 const $ = id => document.getElementById(id);
 const p2 = n => String(n).padStart(2, "0");
+const enc = encodeURIComponent;
 let ctx, maCuoi = "", tCuoi = 0, dangGui = false, tatKq;
 
-$("tieude").textContent = "Điểm danh lớp " + CFG.LOP;
+function docCauHinh(){
+  let s = {};
+  try{ s = JSON.parse(localStorage.getItem("ch") || "{}"); }catch(e){}
+  return Object.assign({}, MACDINH, s);
+}
+let CAU_HINH = docCauHinh();
+
+function datTieuDe(){ $("tieude").textContent = "Điểm danh lớp " + CAU_HINH.LOP; }
+function napForm(){ $("inUrl").value = CAU_HINH.URL; $("inLop").value = CAU_HINH.LOP; $("inKey").value = CAU_HINH.KEY; }
 
 function bip(ok){
   try{
@@ -65,12 +90,12 @@ function bip(ok){
   if(navigator.vibrate) navigator.vibrate(ok ? 80 : [120,60,120]);
 }
 
-function hien(loai, tieu, phu){
+function hien(loai, tieu, phu, giu){
   const k = $("kq"); k.className = loai;
   k.innerHTML = ""; const b = document.createElement("b"), s = document.createElement("span");
   b.textContent = tieu; s.textContent = phu || ""; k.append(b, s);
   clearTimeout(tatKq);
-  tatKq = setTimeout(() => { k.className = ""; k.innerHTML = "<b>Sẵn sàng</b><span>Đưa mã QR vào khung camera</span>"; }, 3500);
+  if(!giu) tatKq = setTimeout(() => { k.className = ""; k.innerHTML = "<b>Sẵn sàng</b><span>Đưa mã QR vào khung camera</span>"; }, 3500);
 }
 
 const hangDoi = () => { try{ return JSON.parse(localStorage.getItem("hd") || "[]"); }catch(e){ return []; } };
@@ -81,36 +106,46 @@ function capNhatTT(msg){
   $("tt").textContent = (navigator.onLine ? "Có mạng" : "Mất mạng") + (n ? " · chờ gửi: " + n : "") + (msg ? " · " + msg : "");
 }
 
-async function gui(it){
-  const u = CFG.URL + "?ma=" + encodeURIComponent(it.ma) + "&date=" + encodeURIComponent(it.date) +
-            "&time=" + encodeURIComponent(it.time) + "&key=" + encodeURIComponent(CFG.KEY);
-  const r = await fetch(u, {redirect: "follow"});
-  if(!r.ok) throw new Error("HTTP " + r.status);
-  return (await r.text()).trim();
+// Gọi Apps Script, trả về chuỗi kết quả hoặc ném lỗi có nội dung dễ hiểu
+async function goi(qs){
+  if(!CAU_HINH.URL) throw new Error("Chưa cài đặt link Apps Script");
+  const r = await fetch(CAU_HINH.URL + "?" + qs + "&key=" + enc(CAU_HINH.KEY), {redirect: "follow"});
+  if(!r.ok) throw new Error("Lỗi HTTP " + r.status);
+  const s = (await r.text()).trim();
+  if(s.charAt(0) === "<") throw new Error("Apps Script chưa cho phép “Bất kỳ ai” truy cập, hoặc link sai");
+  return s;
 }
+const gui = it => goi("ma=" + enc(it.ma) + "&date=" + enc(it.date) + "&time=" + enc(it.time));
 
 async function xuLy(text){
   const ma = String(text).trim();
   if(!ma || dangGui) return;
+  if(!CAU_HINH.URL){
+    hien("err", "Chưa cài đặt", "Mở “Cài đặt kết nối” và dán link /exec", true);
+    $("cai").open = true; return;
+  }
   const t = Date.now();
-  if(ma === maCuoi && t - tCuoi < CFG.CHONG_LAP_MS) return;
+  if(ma === maCuoi && t - tCuoi < CAU_HINH.CHONG_LAP_MS) return;
   maCuoi = ma; tCuoi = t; dangGui = true;
   const d = new Date();
-  const it = {ma, date: p2(d.getDate()) + "/" + p2(d.getMonth()+1) + "/" + d.getFullYear(),
-              time: p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds())};
+  const it = { ma,
+    date: p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear(),
+    time: p2(d.getHours()) + ":" + p2(d.getMinutes()) + ":" + p2(d.getSeconds()) };
   try{
     const kq = await gui(it);
     if(kq === "UNKNOWN"){ bip(false); hien("err", "Mã không hợp lệ", ma); }
     else { bip(true); hien("ok", kq, "Đã điểm danh lúc " + it.time); }
+    capNhatTT();
   }catch(e){
     luuHangDoi(hangDoi().concat(it));
-    bip(true); hien("ok", "Đã ghi nhận", "Chưa gửi được, sẽ gửi lại khi có mạng");
+    bip(true); hien("ok", "Đã ghi nhận", "Chưa gửi được: " + e.message, true);
+    capNhatTT("lỗi: " + e.message);
   }
-  dangGui = false; capNhatTT();
+  dangGui = false;
 }
 
 async function dongBo(){
-  const a = hangDoi(); if(!a.length || !navigator.onLine) return;
+  const a = hangDoi(); if(!a.length || !navigator.onLine || !CAU_HINH.URL) return;
   const con = [];
   for(const it of a){
     try{ await gui(it); }catch(e){ con.push(it); }
@@ -120,13 +155,28 @@ async function dongBo(){
 
 async function xemVang(){
   const ol = $("ds"); ol.innerHTML = "";
+  const them = x => { const li = document.createElement("li"); li.textContent = x; ol.append(li); return li; };
   try{
-    const r = await fetch(CFG.URL + "?action=vang&lop=" + encodeURIComponent(CFG.LOP) + "&key=" + encodeURIComponent(CFG.KEY), {redirect: "follow"});
-    const s = (await r.text()).trim();
-    const dong = s === "NONE" ? ["Cả lớp có mặt"] : s.split("|");
-    dong.forEach(x => { const li = document.createElement("li"); li.textContent = x; if(s === "NONE") li.style.listStyle = "none"; ol.append(li); });
-  }catch(e){ const li = document.createElement("li"); li.textContent = "Không lấy được danh sách. Kiểm tra mạng."; ol.append(li); }
+    const s = await goi("action=vang&lop=" + enc(CAU_HINH.LOP));
+    if(s === "NONE") them("Cả lớp có mặt").style.listStyle = "none";
+    else if(s === "UNKNOWN") them("Khóa không khớp với Apps Script").style.listStyle = "none";
+    else s.split("|").forEach(them);
+  }catch(e){ them("Không lấy được danh sách: " + e.message).style.listStyle = "none"; }
 }
+
+$("luu").addEventListener("click", () => {
+  const url = $("inUrl").value.trim();
+  const tb = $("tbCai");
+  if(url && !/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){
+    tb.textContent = "Link chưa đúng: phải bắt đầu bằng https://script.google.com/ và kết thúc bằng /exec";
+    return;
+  }
+  const ch = { URL: url, LOP: $("inLop").value.trim(), KEY: $("inKey").value.trim() };
+  try{ localStorage.setItem("ch", JSON.stringify(ch)); }catch(e){}
+  CAU_HINH = docCauHinh(); datTieuDe();
+  tb.textContent = "Đã lưu. Bấm “Xem danh sách vắng” để kiểm tra kết nối.";
+  capNhatTT();
+});
 
 async function giuMan(){
   try{ if("wakeLock" in navigator) await navigator.wakeLock.request("screen"); }catch(e){}
@@ -138,10 +188,10 @@ $("bat").addEventListener("click", async () => {
   giuMan();
   if(!qr){
     const F = Html5QrcodeSupportedFormats;
-    qr = new Html5Qrcode("reader", {formatsToSupport: [F.QR_CODE, F.CODE_128, F.CODE_39, F.EAN_13]});
+    qr = new Html5Qrcode("reader", { formatsToSupport: [F.QR_CODE, F.CODE_128, F.CODE_39, F.EAN_13] });
   }
   try{
-    await qr.start({facingMode: "environment"}, {fps: 10, qrbox: {width: 240, height: 240}}, xuLy, () => {});
+    await qr.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 240, height: 240 } }, xuLy, () => {});
     $("bat").textContent = "Đang quét";
     hien("", "Sẵn sàng", "Đưa mã QR vào khung camera");
   }catch(e){
@@ -153,7 +203,9 @@ document.addEventListener("visibilitychange", () => { if(!document.hidden) giuMa
 window.addEventListener("online", () => { capNhatTT(); dongBo(); });
 window.addEventListener("offline", () => capNhatTT());
 setInterval(dongBo, 20000);
-capNhatTT();
+
+datTieuDe(); napForm(); capNhatTT();
+if(!CAU_HINH.URL){ $("cai").open = true; $("tbCai").textContent = "Dán link /exec của Apps Script vào ô trên rồi bấm Lưu."; }
 </script>
 </body>
 </html>
